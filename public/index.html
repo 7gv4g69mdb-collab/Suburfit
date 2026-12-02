@@ -912,6 +912,12 @@ body.wiz .entries-bar { display: none; }
 .lead-card .lc-line .muted { min-width: 52px; }
 .lead-card .btn-row button { min-height: 46px; }
 .lead-card .hint { margin: 0; }
+.lead-card .lc-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.lead-card .lc-form label, .lead-card label:has(select) { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.lead-card .lc-wide { grid-column: 1 / -1; }
+@media (max-width: 520px) { .lead-card .lc-form { grid-template-columns: minmax(0, 1fr); } }
+.lead-card .lead-consent { font-size: 0.9rem; align-items: flex-start; }
+.lead-done-in { display: grid; gap: 8px; }
 .lead-done h3 { font-size: 1.15rem; }
 .lead-done pre { white-space: pre-wrap; font: inherit; font-size: 0.84rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 0; max-height: 260px; overflow: auto; }
 .lender-note { margin-top: 14px; border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--line)); background: var(--warn-soft); border-radius: 12px; padding: 14px 16px; font-size: 0.9rem; display: grid; gap: 8px; }
@@ -1443,7 +1449,7 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
     <p class="muted">Fill in your income and spending so your broker can show how buying in different suburbs would work for you. Upload bank statements (CSV) or type the amounts in. Statements are read in your browser only; just the monthly totals go to your broker.</p>
     <div class="intake-steps"><span><b>1</b> Your household</span><span><b>2</b> Your spending</span><span><b>3</b> Send it to your broker</span></div>
     <div class="trust">
-    <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Independent</b><span class="muted">Not a bank, and not owned by a broker group or property portal.</span></div></div>
+    <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Not a lender or broker</b><span class="muted">We don't provide credit or give financial advice, and we're not owned by a bank, broker group or property portal.</span></div></div>
     <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Private</b><span class="muted">Your figures are worked out on your device. Nothing is shared unless you choose to send it. <button type="button" class="link-btn" data-privacy>Privacy policy</button></span></div></div>
     <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Free for buyers</b><span class="muted">Always. Results are never adjusted to favour a lender or broker.</span></div></div>
   </div>
@@ -1478,7 +1484,7 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
     </section>
     <section class="panel" id="ovResult" aria-live="polite"></section>
     <div class="trust">
-    <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Independent</b><span class="muted">Not a bank, and not owned by a broker group or property portal.</span></div></div>
+    <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Not a lender or broker</b><span class="muted">We don't provide credit or give financial advice, and we're not owned by a bank, broker group or property portal.</span></div></div>
     <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Private</b><span class="muted">Your figures are worked out on your device. Nothing is shared unless you choose to send it. <button type="button" class="link-btn" data-privacy>Privacy policy</button></span></div></div>
     <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Free for buyers</b><span class="muted">Always. Results are never adjusted to favour a lender or broker.</span></div></div>
   </div>
@@ -1561,7 +1567,7 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
   </div>
 
   <div class="broker-only trust-wrap"><div class="trust">
-    <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Independent</b><span class="muted">Not a bank, and not owned by a broker group or property portal.</span></div></div>
+    <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Not a lender or broker</b><span class="muted">We don't provide credit or give financial advice, and we're not owned by a bank, broker group or property portal.</span></div></div>
     <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Private</b><span class="muted">Your figures are worked out on your device. Nothing is shared unless you choose to send it. <button type="button" class="link-btn" data-privacy>Privacy policy</button></span></div></div>
     <div class="trust-item"><span class="ti" aria-hidden="true">✓</span><div><b>Free for buyers</b><span class="muted">Always. Results are never adjusted to favour a lender or broker.</span></div></div>
   </div></div>
@@ -1602,8 +1608,8 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
       <h2 id="leadHTop">Speak to a broker</h2>
       <p id="leadWhoTop">A local mortgage broker can check these numbers with real lenders and help you get pre-approved. Brokers are usually paid a commission by the lender, so there's usually no cost to you.</p>
       <ul class="lead-points">
-        <li>You contact the broker yourself. Fit To Buy doesn't send them anything.</li>
-        <li>Email them your results, or just call and start from scratch.</li>
+        <li>Want a broker to call you? Send them your name, phone number and email. Nothing else you've entered is sent.</li>
+        <li>Nothing is sent until you tick the box and press send.</li>
       </ul>
     </div>
     <div class="lead-card" id="leadCardTop"></div>
@@ -2046,15 +2052,15 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
       <h2 id="leadH">Speak to a broker</h2>
       <p id="leadWho">A local mortgage broker can check these numbers with real lenders and help you get pre-approved. Brokers are usually paid a commission by the lender, so there's usually no cost to you.</p>
       <ul class="lead-points">
-        <li>You contact the broker yourself. Fit To Buy doesn't send them anything.</li>
-        <li>Email them your results, or just call and start from scratch.</li>
+        <li>Want a broker to call you? Send them your name, phone number and email. Nothing else you've entered is sent.</li>
+        <li>Nothing is sent until you tick the box and press send.</li>
       </ul>
     </div>
     <div class="lead-card" id="leadCard"></div>
   </section>
 
   <footer class="fine broker-only" data-mfold="Sources and notes">
-    <p>General information only. These are estimates, not credit or financial advice, and not a lender's assessment. Council rates, sewerage and the emergency services levy are worked out from the purchase price unless a property's own figures are entered; in practice they use the Valuer-General's capital value, which is usually lower.</p>
+    <p>General information only. These are estimates, not credit or financial advice, and not a lender's assessment. Fit To Buy does not provide credit, is not a credit assistance provider, does not hold an Australian credit licence and does not give personal financial advice. Council rates, sewerage and the emergency services levy are worked out from the purchase price unless a property's own figures are entered; in practice they use the Valuer-General's capital value, which is usually lower.</p>
     <div class="sources">
       <span>House prices: SA Valuer-General <a href="https://data.sa.gov.au/data/dataset/metro-median-house-sales" target="_blank" rel="noopener">metropolitan median house sales</a>, Q4 2025 to Q3 2026 (latest release, October 2026), combined into a 12-month figure weighted by the number of sales; suburbs with 15 or fewer sales are marked. Hindmarsh, Ashford and Southwark have no separate house sales in that data and are left out. Price by bedrooms: each suburb's median is adjusted with typical ratios between 2-, 3-, 4- and 5-bedroom house prices, an estimate until licensed bedroom data is added. Bathroom (±4% per bathroom against the typical number) and block-size adjustments, and typical block sizes, are estimates.</span>
       <span>Council rates: <a href="https://www.westtorrens.sa.gov.au/Council/Rates-and-charges/Rate-calculations" target="_blank" rel="noopener">City of West Torrens 2026/27</a> (rate 0.00171528, landscape levy 0.00005691, minimum $1,258). <a href="https://hdp-au-prod-app-ccs-yoursay-files.s3.ap-southeast-2.amazonaws.com/3117/8279/8811/Annual_Business_Plan_and_Budget_2026_27.pdf" target="_blank" rel="noopener">City of Charles Sturt 2026/27</a> (rate 0.00170947733, minimum $1,410, plus the Green Adelaide landscape levy of about 0.0000588). <a href="https://www.salisbury.sa.gov.au/council/council-plans-and-registers/city-management-plans/council-endorses-2026-27-annual-business-plan" target="_blank" rel="noopener">City of Salisbury 2026/27</a> (0.2636 cents in the dollar, minimum $1,340, with its discounts on homes valued over $969,000). <a href="https://www.playford.sa.gov.au/live/home-and-property/rates/rates-faq" target="_blank" rel="noopener">City of Playford 2026/27</a> (rate 0.00126763 plus a fixed charge of $1,304.30, levy 0.00005579). <a href="https://www.cityofpae.sa.gov.au/about/rates" target="_blank" rel="noopener">City of Port Adelaide Enfield 2026/27</a> (rate 0.0016365, levy 0.0000585; the 2025-26 minimum of $1,190 is used until the 2026-27 minimum is published). <a href="https://www.onkaparingacity.com/Services/Rates/Rating-Policy" target="_blank" rel="noopener">City of Onkaparinga 2026/27</a> (0.162861 cents in the dollar plus a fixed charge of $820). Landscape levies for Salisbury and Onkaparinga are estimated. Eastern councils 2026-27: Norwood Payneham &amp; St Peters (rate 0.0018287, minimum $1,386, landscape levy 0.00006035, council minutes 7 July 2026); Campbelltown (0.0020582, minimum $1,239, levy 0.00005989, Government Gazette 16 July 2026); Town of Walkerville (0.00155792, minimum $1,560, levy 0.00005945). <a href="https://www.burnside.sa.gov.au/About-Council/Rates/Rate-Information" target="_blank" rel="noopener">City of Burnside 2026/27</a> (0.16292 cents in the dollar, minimum $1,189, levy 0.005892 cents). Southern and hills councils 2026-27: City of Unley (rate 0.0016495, minimum $1,063, levy 0.00006217); City of Mitcham (0.002094, minimum $1,536, levy 0.00005988); Adelaide Hills Council (0.001955 plus a fixed charge of $940, levy 0.000088). <a href="https://www.marion.sa.gov.au/services-we-offer/rates/general-rate-information" target="_blank" rel="noopener">City of Marion 2026/27</a> (0.00213061, minimum $1,322, levy 0.00005944); City of Holdfast Bay 2026/27 (0.1807032 cents in the dollar, minimum $1,380, Government Gazette 2 July 2026); <a href="https://www.teatreegully.sa.gov.au/services/council-rates" target="_blank" rel="noopener">City of Tea Tree Gully 2026/27</a> (0.0025880, minimum $1,573); <a href="https://www.prospect.sa.gov.au/live/residents/rates" target="_blank" rel="noopener">City of Prospect 2026/27</a> (0.00194523, minimum $1,610). Tea Tree Gully's levy is estimated. Gawler and the City of Adelaide are marked as estimates: Gawler's published rate doesn't state its year. The City of Adelaide rates on a property's annual value rather than its capital value, so its figures are a rough guide.</span>
@@ -2103,7 +2109,7 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dpH" style="width:min(720px,100%)">
     <div class="dh"><h2 id="dpH">Privacy policy</h2><button type="button" class="close">Close</button></div>
     <div class="privacy-body policy">
-      <p class="small muted">Last updated 23 November 2026</p>
+      <p class="small muted">Last updated 2 December 2026</p>
       <p>This policy explains what personal information the Fit To Buy website (fittobuy.com.au) handles, why, and the choices you have. Fit To Buy is a business name registered in Australia. We aim to handle personal information in line with the Australian Privacy Principles in the Privacy Act 1988 (Cth).</p>
       <div class="policy-sum">
         <b>In short</b>
@@ -2111,7 +2117,17 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
           <li>Your figures are worked out on your own device. We don't keep a database of buyers or their figures.</li>
           <li>Nothing about you is sent anywhere unless you press a button to send it.</li>
           <li>Bank statements you upload never leave your device.</li>
-          <li>We never send your details to a broker. If you want to talk to one, you contact them yourself. We don't use advertising cookies.</li>
+          <li>Your name, phone number and email go to a mortgage broker only if you tick the consent box and press send. Nothing else you've entered is sent with them.</li>
+          <li>We don't use advertising cookies.</li>
+        </ul>
+      </div>
+
+      <div class="policy-sum">
+        <b>What Fit To Buy is, and isn't</b>
+        <ul>
+          <li>Fit To Buy does not provide credit, is not a credit assistance provider, does not hold an Australian credit licence and does not give personal financial advice.</li>
+          <li>We don't recommend any loan, lender or broker, and we don't arrange loans. Our figures are general estimates, not a lender's assessment.</li>
+          <li>Any advice about a loan comes from the licensed mortgage broker you choose to speak to, and they're responsible for it.</li>
         </ul>
       </div>
 
@@ -2121,7 +2137,9 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
       <p>A few things are saved in your browser's storage on your device, such as the ticks on your pre-approval checklist. You can remove them at any time by clearing this site's data in your browser settings.</p>
 
       <h3>2. When information leaves your device</h3>
-      <p><b>Speak to a broker.</b> Fit To Buy doesn't send your details to brokers. The results page shows a broker's contact details. If you choose to email them, your own email app opens with your results filled in, and you decide what to change or delete before you send it from your own account. You can also call them, or copy your results to share another way. Once a broker receives anything from you, they handle it under their own privacy policy and their obligations as a credit licensee or credit representative, so ask them for a copy. Brokers listed on the site may pay Fit To Buy a fee, including if you take out a loan through them. That never changes your results.</p>
+      <p><b>Speak to a broker.</b> If you tick the consent box and press send on the results page, we send your name, phone number and email address to the licensed mortgage broker named next to the form, so they can contact you by phone or email about a home loan. We also record which broker you chose and when you agreed. Nothing else you've entered (your pay, spending, savings, debts or results) is sent. The request goes through a form service (Formspree, based in the United States), which delivers it to Fit To Buy and the broker. If it reaches us first, we pass it on within 5 business days. The broker should contact you within 10 business days. Once a broker has your details, they handle them under their own privacy policy and their obligations as a credit licensee or credit representative, so ask them for a copy.</p>
+      <p><b>How we're paid.</b> Fit To Buy may receive a fee or other benefit from a broker for passing on your details, including if you take out a loan through them. The broker must tell you about any fee in their credit guide. Payments never change your results.</p>
+      <p><b>Changing your mind.</b> If you change your mind before we've passed your details on, email us and we won't send them. After that, contact the broker directly and ask them to stop contacting you.</p>
       <p><b>Save for later.</b> If you ask us to email you a link, your first name, your email address and the link are sent through an email service (EmailJS, based in the United States) so the email can be delivered. The link itself contains the figures you've entered, so anyone with the link can see them. Keep the email private.</p>
       <p><b>Share your results.</b> A share link contains only your results page: the suburb, price, what's left each month, the lender check and your shortlist. It doesn't contain your pay, spending, savings or debts. The results sit in the part of the link after the "#", which browsers don't send to our servers. Anyone you send the link to can see those results.</p>
 
@@ -2131,10 +2149,10 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
       <p>We don't currently use analytics or advertising cookies. If we add visitor statistics, we'll choose a privacy-friendly service and update this policy first.</p>
 
       <h3>4. Overseas providers</h3>
-      <p>The providers named above may store or process information in the United States and other countries. We choose established providers and send them only what's needed for the task.</p>
+      <p>The providers named above, including Formspree for broker requests, may store or process information in the United States and other countries. We choose established providers and send them only what's needed for the task.</p>
 
       <h3>5. How long it's kept</h3>
-      <p>We don't keep your figures. Emails sent through EmailJS are kept by that service under its own retention settings. If you contact a broker, they keep what you send as their legal and licence obligations require.</p>
+      <p>We don't keep your figures. For each broker request, we keep your name, phone number, email address, the broker you chose and when you agreed, for up to 2 years, so we can manage the referral and any fee and show that you agreed. Formspree and EmailJS keep messages under their own retention settings. Brokers keep what they receive as their legal and licence obligations require.</p>
 
       <h3>6. Security</h3>
       <p>Everything is sent over an encrypted (HTTPS) connection. Because your figures stay on your device, the main thing to protect is any link you save or share, so treat those like a private document.</p>
@@ -2143,7 +2161,7 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
       <p>Fit To Buy is designed for adults planning to buy a home. It isn't intended for people under 18.</p>
 
       <h3>8. Access, correction and complaints</h3>
-      <p>You can ask what personal information we hold about you, ask us to correct it, or make a privacy complaint by contacting us at <span class="pp-email">our email address, which will be listed here</span>. We'll respond within 30 days. For an enquiry you sent to a broker, contact that broker directly.</p>
+      <p>You can ask what personal information we hold about you, ask us to correct it, or make a privacy complaint by contacting us at <span class="pp-email">our email address, which will be listed here</span>. We'll respond within 30 days. This includes any broker request you sent through the site. For what a broker holds, contact that broker directly.</p>
       <p>If you're not satisfied with our response, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au" target="_blank" rel="noopener">oaic.gov.au</a> or on 1300 363 992.</p>
 
       <h3>9. Changes to this policy</h3>
@@ -2282,7 +2300,7 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
       <div><h3>What does "Lender check (estimate)" mean?</h3><p>Banks test whether you could still afford the loan if interest rates rose 3%, and they use minimum living costs. We run a similar check, so you can see early whether a loan is likely to be a stretch.</p></div>
       <div><h3>Why do you ask about my rent?</h3><p>Rent stops when you buy, and your loan repayment takes its place. Knowing your rent stops us counting both.</p></div>
       <div><h3>Can I save and come back later?</h3><p>Yes. Press "Save for later" on any step to get a link that opens where you left off. Keep it, or email it to yourself.</p></div>
-      <div><h3>What happens if I talk to a broker?</h3><p>You contact the broker yourself, by email or phone; Fit To Buy doesn't send them anything. You can email them your results or start from scratch. They'll talk through your loan options, and you don't have to go ahead.</p></div>
+      <div><h3>What happens if I talk to a broker?</h3><p>If you tick the consent box and press send, we send the broker you choose your name, phone number and email, and nothing else. They'll contact you within 10 business days to talk through your loan options, and you don't have to go ahead. The broker gives any advice, not Fit To Buy.</p></div>
     </div>
   </div>
 </div>
@@ -2291,8 +2309,8 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
     <div class="dh"><h2 id="dabH">About Fit To Buy</h2><button type="button" class="close">Close</button></div>
     <div class="help-body">
       <p>Fit To Buy started in Adelaide to answer one question first home buyers ask before anything else: where could I actually afford to live, and what would life cost once I'm there?</p>
-      <div><h3>Independent</h3><p>We're not a bank, a lender, a broker group, a real estate agency or a property portal, and we don't sell loans.</p></div>
-      <div><h3>Free for buyers, and honest about how we're paid</h3><p>Buyers never pay. Mortgage brokers listed on the site may pay Fit To Buy a fee, including when someone who found them here takes out a loan with them. We never send your details to a broker: if you want to talk to one, you contact them yourself. None of this changes your numbers.</p></div>
+      <div><h3>Not a lender or a broker</h3><p>We're not a bank, a lender, a broker group, a real estate agency or a property portal, and we don't sell or arrange loans. Fit To Buy does not provide credit, is not a credit assistance provider, does not hold an Australian credit licence and does not give personal financial advice.</p></div>
+      <div><h3>Free for buyers, and honest about how we're paid</h3><p>Buyers never pay. Mortgage brokers listed on the site may pay Fit To Buy a fee, including when someone who found them here takes out a loan with them. We only send a broker your name, phone number and email if you ask us to, and nothing else you've entered. None of this changes your numbers.</p></div>
       <div><h3>Built on official figures</h3><p>Sales from the SA Valuer-General, rates from each council, SA Water, RevenueSA, the energy regulator and the federal home buyer schemes, updated each year.</p></div>
     </div>
   </div>
@@ -2937,7 +2955,9 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
   let state = defaultState();
   let customSuburbs = [];
   // Site settings for the public website. Fill these in once the accounts exist; the broker settings screen can also set them.
-  const SITE = { contactEmail: "", leadUrl: "", emailjs: { service: "", template: "", key: "" }, siteUrl: "https://fittobuy.com.au/" };
+  // brokers: licensed broker partners shown on "Speak to a broker" (broker, business, licence, phone, email, optional leadUrl).
+  // leadUrl: a form service (such as Formspree) that receives "Speak to a broker" requests.
+  const SITE = { brokers: [], contactEmail: "", leadUrl: "", emailjs: { service: "", template: "", key: "" }, siteUrl: "https://fittobuy.com.au/" };
   let brand = { business: "", broker: "", phone: "", email: "", licence: "", colour: BRAND_COLOURS[0][0], leadUrl: SITE.leadUrl, emailjs: { ...SITE.emailjs } };
   let currentClientId = null;
   let db = null, userCap = null, downloads = null, canEdit = false;
@@ -3961,37 +3981,77 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
 
 
 
-  // ---------- Speak to a broker: the person contacts the broker themselves. Fit To Buy sends nothing. ----------
+  // ---------- Speak to a broker: with consent, send ONLY the person's name, phone number and email to the broker they choose ----------
   const LEAD_CARDS = ["leadCard", "leadCardTop"];
-  function leadBody() {
-    const who = brand.broker || brand.business || "";
-    return [`Hi${who ? " " + who.split(" ")[0] : ""},`, "", "I used Fit To Buy and would like to talk about a home loan. My results are below.", "", "Name: ", "Phone: ", "Best time to call: ", "", $("summaryText").value].join("\n");
+  // A broker using the tool with their own branding gets their own clients' requests; otherwise the site's broker partners are shown
+  const leadBrokers = () => (brand.broker || brand.business) ? [brand] : (SITE.brokers || []).filter(b => b && (b.broker || b.business));
+  let leadPick = -1, leadSent = null;
+  const leadWho = b => b ? (b.broker || b.business) : "";
+  const leadFull = b => b ? `${leadWho(b)}${b.broker && b.business ? ` from ${b.business}` : ""}` : "";
+  const leadConsentText = b => `I agree to Fit To Buy sending my name, phone number and email address to ${leadFull(b)}, a licensed mortgage broker, so they can contact me by phone or email about a home loan. Nothing else I've entered on this site is sent.`;
+  function leadChosen() {
+    const list = leadBrokers(); if (!list.length) return null;
+    if (leadPick < 0 || leadPick >= list.length) leadPick = Math.floor(Math.random() * list.length); // no broker is favoured: a random one is shown first
+    return list[leadPick];
   }
   function renderLeadIntro() {
-    const name = brand.broker || brand.business, ready = !!(name && (brand.email || brand.phone));
-    const first = name ? name.split(" ")[0] : "";
-    ["leadWho", "leadWhoTop"].forEach(id => { if ($(id)) $(id).textContent = ready
-      ? `${brand.broker || "A broker"}${brand.business && brand.broker ? ` from ${brand.business}` : ""} can check these numbers with real lenders and help you get pre-approved. Brokers are usually paid a commission by the lender, so there's usually no cost to you.`
-      : "A local mortgage broker can check these numbers with real lenders and help you get pre-approved. Brokers are usually paid a commission by the lender, so there's usually no cost to you."; });
-    const html = ready ? `
-      <div class="lc-who"><b>${escapeHtml(name)}</b>${brand.broker && brand.business ? `<span>${escapeHtml(brand.business)}</span>` : ""}${brand.licence ? `<span class="muted small">${escapeHtml(brand.licence)}</span>` : ""}</div>
-      ${brand.phone ? `<div class="lc-line"><span class="muted small">Phone</span><span>${escapeHtml(brand.phone)}</span></div>` : ""}
-      ${brand.email ? `<div class="lc-line"><span class="muted small">Email</span><span>${escapeHtml(brand.email)}</span></div>` : ""}
-      <div class="btn-row">
-        ${brand.email ? `<button type="button" class="primary" data-lead="email">Email my results to ${escapeHtml(first)}</button>` : ""}
-        ${brand.phone ? `<button type="button" data-lead="call">Call ${escapeHtml(first)}</button>` : ""}
-        <button type="button" data-lead="copy">Copy my results</button>
-      </div>
-      <p class="status-msg" data-lead-msg aria-live="polite"></p>
-      <p class="hint">Email opens your own email app with your results filled in. Change or delete anything before you send it, or just call and start from scratch.</p>
-      <p class="hint lc-disclose">Fit To Buy may receive a fee from this broker, including if you take out a loan through them. That never changes your results.</p>`
-    : `<div class="lc-who"><b>Broker details will appear here soon</b></div>
+    const list = leadBrokers(), b = leadChosen();
+    const intro = b ? `${leadFull(b)} can check these numbers with real lenders and help you get pre-approved. Brokers are usually paid a commission by the lender, so there's usually no cost to you.`
+      : "A local mortgage broker can check these numbers with real lenders and help you get pre-approved. Brokers are usually paid a commission by the lender, so there's usually no cost to you.";
+    ["leadWho", "leadWhoTop"].forEach(id => { if ($(id)) $(id).textContent = intro; });
+    let html;
+    if (!b) {
+      html = `<div class="lc-who"><b>Broker details will appear here soon</b></div>
       <p class="hint">In the meantime, copy your results to take to any broker or lender.</p>
       <div class="btn-row"><button type="button" data-lead="copy">Copy my results</button></div>
       <p class="status-msg" data-lead-msg aria-live="polite"></p>`;
+    } else if (leadSent) {
+      html = `<div class="lead-done-in"><h3>${escapeHtml(leadSent.head)}</h3><p class="hint">${escapeHtml(leadSent.sub)}</p>
+      <div class="btn-row"><button type="button" data-lead="again">Send different details</button><button type="button" data-lead="copy">Copy my results</button></div>
+      <p class="status-msg" data-lead-msg aria-live="polite"></p></div>`;
+    } else {
+      const first = leadWho(b).split(" ")[0];
+      html = `${list.length > 1 ? `<div><label>Choose a broker<select data-lead-pick>${list.map((x, i) => `<option value="${i}"${i === leadPick ? " selected" : ""}>${escapeHtml(leadFull(x))}</option>`).join("")}</select></label></div>` : ""}
+      <div class="lc-who"><b>${escapeHtml(leadWho(b))}</b>${b.broker && b.business ? `<span>${escapeHtml(b.business)}</span>` : ""}${b.licence ? `<span class="muted small">${escapeHtml(b.licence)}</span>` : ""}</div>
+      <div class="lc-form">
+        <label>Your name<input data-lf="name" type="text" autocomplete="name"></label>
+        <label>Phone number<input data-lf="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+        <label class="lc-wide">Email<input data-lf="email" type="email" autocomplete="email" inputmode="email"></label>
+      </div>
+      <label class="check lead-consent"><input type="checkbox" data-lf="consent"> <span>${escapeHtml(leadConsentText(b))}</span></label>
+      <p class="hint lc-disclose">Fit To Buy may receive a fee or other benefit from ${escapeHtml(leadWho(b))} for passing on your details, including if you take out a loan through them. ${escapeHtml(first)} will contact you within 10 business days and must tell you about any fee in their credit guide. Fit To Buy doesn't provide credit, isn't a credit assistance provider and doesn't give personal financial advice. <a href="#privacy" class="pp-link" data-privacy>Privacy policy</a></p>
+      <button type="button" class="primary lead-send" data-lead="send">Send my details to ${escapeHtml(first)}</button>
+      <p class="status-msg" data-lead-msg aria-live="polite"></p>
+      <div class="btn-row"><button type="button" data-lead="copy">Copy my results</button></div>`;
+    }
     LEAD_CARDS.forEach(id => { const el = $(id); if (el && el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; } });
   }
-
+  async function sendLead(card) {
+    const b = leadChosen(), msg = card.querySelector("[data-lead-msg]"), f = k => card.querySelector(`[data-lf="${k}"]`);
+    const bad = (t, el) => { msg.className = "status-msg err"; msg.textContent = t; if (el) el.focus(); };
+    const c = { name: f("name").value.trim(), phone: f("phone").value.trim(), email: f("email").value.trim() };
+    if (!c.name) return bad("Add your name.", f("name"));
+    if (c.phone.replace(/\D/g, "").length < 8) return bad("Add a phone number.", f("phone"));
+    if (!/^\S+@\S+\.\S+$/.test(c.email)) return bad("Add a valid email address.", f("email"));
+    if (!f("consent").checked) return bad("Tick the box to agree to your details being sent.", f("consent"));
+    const who = leadFull(b), first = c.name.split(" ")[0], url = b.leadUrl || brand.leadUrl || SITE.leadUrl;
+    msg.className = "status-msg"; msg.textContent = "Sending...";
+    // 1) A form service (such as Formspree) receives the request. Only these fields are sent.
+    if (url && /^https:\/\//i.test(url)) {
+      try {
+        const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name: c.name, phone: c.phone, email: c.email, broker: who, broker_email: b.email || "", consent: leadConsentText(b), consented_at: new Date().toISOString(), _subject: `Broker request for ${who} from ${c.name}` }) });
+        if (r.ok) { leadSent = { head: `Thanks ${first}, your details have been sent to ${who}.`, sub: `They'll contact you within 10 business days. Only your name, phone number and email were sent.` }; renderLeadIntro(); return; }
+      } catch (e) { /* falls through */ }
+    }
+    // 2) No form service: the person's own email app opens to the broker with just these details
+    if (b.email) {
+      const body = [`Hi ${leadWho(b).split(" ")[0]},`, "", "I found you on Fit To Buy and would like to talk about a home loan.", "", `Name: ${c.name}`, `Phone: ${c.phone}`, `Email: ${c.email}`].join("\n");
+      try { window.location.href = `mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent("Home loan enquiry from Fit To Buy")}&body=${encodeURIComponent(body)}`; } catch (e) {}
+      leadSent = { head: `Your email app should have opened with a message to ${who}.`, sub: "Press send there to finish. It contains only your name, phone number and email." }; renderLeadIntro(); return;
+    }
+    bad("Sorry, this couldn't be sent right now. Please try again later.");
+  }
   // ---------- "You could spend up to" (most a suburb's price could be while the budget, a bank and savings all still work) ----------
   // Assumes the buyer puts all their available money towards it: whatever is left after stamp duty, fees and any mortgage insurance becomes the deposit.
   function bestAt(sub, p) {
@@ -5463,17 +5523,14 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
     const b = e.target.closest("[data-lead]"); if (!b) return;
     const card = b.closest(".lead-card"), msg = card && card.querySelector("[data-lead-msg]");
     const say = (t, ok) => { if (msg) { msg.className = "status-msg" + (ok ? " ok" : ""); msg.textContent = t; } };
-    if (b.dataset.lead === "email") {
-      const body = leadBody(), href = `mailto:${encodeURIComponent(brand.email)}?subject=${encodeURIComponent("Home loan enquiry from Fit To Buy")}&body=${encodeURIComponent(body.length > 1800 ? body.slice(0, 1800) + "\n..." : body)}`;
-      try { window.location.href = href; } catch (err) {}
-      say("Your email app should open with your results filled in. Check it, add your name and number, then send it yourself.");
-    } else if (b.dataset.lead === "call") {
-      try { window.location.href = "tel:" + brand.phone.replace(/[^\d+]/g, ""); } catch (err) {}
-    } else if (b.dataset.lead === "copy") {
+    if (b.dataset.lead === "send") { if (card) sendLead(card); return; }
+    if (b.dataset.lead === "again") { leadSent = null; renderLeadIntro(); return; }
+    if (b.dataset.lead === "copy") {
       const text = $("summaryText").value;
       try { navigator.clipboard.writeText(text).then(() => say("Copied. Paste it into an email or message.", true), () => say("Use Summary to share below to copy your results.")); } catch (err) { say("Use Summary to share below to copy your results."); }
     }
   });
+  document.addEventListener("change", e => { const sel = e.target.closest("[data-lead-pick]"); if (!sel) return; leadPick = parseInt(sel.value, 10) || 0; renderLeadIntro(); });
   $("landStart2").onclick = () => $("landStart").click();
   $("landStart").onclick = () => { currentClientId = null; state = defaultState(); state.clientName = ""; state.isExample = false;
     // A new buyer starts with none of the example household's money figures
@@ -5501,7 +5558,7 @@ body.shared .site-menu, body.shared .wiz-top { display: none !important; }
   $("oeBeds").addEventListener("change", e => { state.ownEst.beds = parseInt(e.target.value, 10); renderOwnEst(); });
   $("oeBaths").addEventListener("change", e => { state.ownEst.baths = parseInt(e.target.value, 10); renderOwnEst(); });
   $("oeLand").addEventListener("input", e => { state.ownEst.land = num(e.target.value); renderOwnEst(); });
-  $("toLead").onclick = () => { $("leadPanelTop").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => { const b = $("leadCardTop").querySelector("button"); if (b) b.focus({ preventScroll: true }); }, 400); };
+  $("toLead").onclick = () => { $("leadPanelTop").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => { const b = $("leadCardTop").querySelector("input, select, button"); if (b) b.focus({ preventScroll: true }); }, 400); };
   $("toggleEntries").onclick = () => {
     const on = !document.body.classList.contains("show-entries");
     document.body.classList.toggle("show-entries", on);
